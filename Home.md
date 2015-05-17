@@ -11,11 +11,11 @@ Follow the instructions in the readme.  If you are using the regualar Raspbian y
 
 To use the gst-rpicamsrc command line arguments, you need to put them in before the gstreamer pipe.  
 
-E.g. to turn off the preview window, and view a UDP stream performance using the RPi hardware to decode, you would use:
+E.g. to turn off the preview window and use a 1.5Mbps bitrate, to view the UDP stream performance using the RPi hardware to decode, you would use:
 
 Sender:
 
-`gst-launch-1.0 rpicamsrc preview=0 ! 'video/x-h264, width=1280, height=720, framerate=30/1,profile=high' ! \
+`gst-launch-1.0 rpicamsrc preview=0 bitrate=1500000 ! 'video/x-h264, width=1280, height=720, framerate=30/1,profile=high' ! \
  h264parse ! rtph264pay ! \
  udpsink host=127.0.0.1 port=5200 &`
 
