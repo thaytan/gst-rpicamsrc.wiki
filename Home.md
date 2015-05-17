@@ -2,7 +2,7 @@ Welcome to the gst-rpicamsrc wiki!
 
 ## Getting Started
 
-Follow the instructions in the readme.  If you are using the regualar Raspbian you likely do not have all the dependencies installed, and the autogen.sh script will fail.  Install each of the dependencies e.g.
+Follow the instructions in the readme.  If you are using the regualar Raspbian you likely do not have all the dependencies installed, and the autogen.sh script will fail.  Install each of the dependencies in the REQUIREMENTS file e.g.
 
 `sudo apt-get install autoreconf`
 
