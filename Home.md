@@ -15,18 +15,10 @@ E.g. to turn off the preview window and use a 1.5Mbps bitrate, to view the UDP s
 
 Sender:
 
-`gst-launch-1.0 rpicamsrc preview=0 bitrate=1500000 ! 'video/x-h264, width=1280, height=720, framerate=30/1,profile=high' ! \
- h264parse ! rtph264pay ! \
- udpsink host=127.0.0.1 port=5200 &`
+`gst-launch-1.0 rpicamsrc preview=0 bitrate=1500000 ! 'video/x-h264, width=1280, height=720, framerate=30/1,profile=high' ! h264parse ! rtph264pay ! udpsink host=127.0.0.1 port=5200 &`
 
 Receiver:
 
-`gst-launch-1.0 udpsrc port=5200 ! \
- application/x-rtp,\
- encoding-name=H264,payload=96 ! \
- rtph264depay ! \
- h264parse ! omxh264dec ! \
- autovideosink &`
+`gst-launch-1.0 udpsrc port=5200 !  application/x-rtp, encoding-name=H264,payload=96 !  rtph264depay !  h264parse ! omxh264dec ! autovideosink &`
 
-
- 
+This does not work with the raspbian stretch lite image because there is no fast video sink available without an X dependency.
